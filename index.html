@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雅沁齋｜雙人營運防漏戰情室與學習手冊</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.3);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.2);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.2);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.2);
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --font-display: 'Outfit', 'Noto Sans TC', sans-serif;
+            --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge-brand {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Layout Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links li button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links li button:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-links li.active button {
+            background: var(--primary);
+            color: var(--text-main);
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+
+        /* Main Content */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .card-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Callouts */
+        .callout {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .callout-icon {
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .callout-content p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .callout-content span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        .callout.purple {
+            border-left-color: var(--purple);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Tabs inside Database Simulator */
+        .simulator-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .sim-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .sim-tab:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        .sim-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--text-main);
+            box-shadow: 0 4px 10px var(--primary-glow);
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.4);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .badge-priority-高 {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .badge-priority-中 {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fde047;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .badge-priority-低 {
+            background: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .badge-source-後台數據 { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-source-客戶 { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-source-包材 { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .badge-source-採購 { background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); }
+        .badge-source-出貨 { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-source-內部 { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+        .badge-role-後台數據 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .badge-role-採購訂貨 { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .badge-role-共同 { background: rgba(139, 92, 246, 0.15); color: #c084fc; }
+
+        .badge-status-未交接 { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-status-已交接 { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-status-已接手 { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-status-等待回覆 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-status-完成 { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+        .badge-pstatus-無 { background: rgba(255, 255, 255, 0.05); color: #64748b; }
+        .badge-pstatus-需確認 { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .badge-pstatus-需採購 { background: rgba(249, 115, 22, 0.15); color: #fdba74; }
+        .badge-pstatus-已下單 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .badge-pstatus-已到貨 { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .badge-pstatus-異常 { background: rgba(239, 68, 68, 0.2); color: #f87171; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Checklists */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checklist-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-top: 4px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checklist-item.checked {
+            opacity: 0.6;
+        }
+
+        .checklist-item.checked .checklist-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .checklist-text {
+            font-size: 0.95rem;
+        }
+
+        /* Copy Hub */
+        .copy-block {
+            position: relative;
+            background: #090d16;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn-copy:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Safety Stock Calculator */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .input-group input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        .calc-result {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calc-result-title {
+            font-size: 0.9rem;
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        .calc-result-val {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: var(--text-main);
+        }
+
+        /* Handover simulator styles */
+        .handover-log {
+            background: #090d16;
+            border-radius: 12px;
+            padding: 15px;
+            height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #34d399;
+            margin-top: 15px;
+        }
+
+        .flow-rules-list {
+            margin-left: 20px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Heading designs */
+        .sub-section-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            color: #93c5fd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* Class Summary Styles */
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 14px;
+        }
+        
+        .search-container input {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            flex: 1;
+            padding: 8px 0;
+        }
+        
+        .search-container input:focus {
+            outline: none;
+        }
+        
+        .search-icon {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-title">
+            <h1>雅沁齋｜雙人營運防漏戰情室與學習手冊</h1>
+            <p>工研院 AI 零售庫存管理課程第三週實作成果手冊 & 互動面板</p>
+        </div>
+        <div class="badge-brand">
+            <span>🏮</span> 雅沁齋營運交接系統
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="nav-card">
+                <h3>章節目錄</h3>
+                <ul class="nav-links">
+                    <li class="active" data-target="card-overview"><button>🏠 首頁與定位</button></li>
+                    <li data-target="card-database"><button>🗃️ 互動式資料庫</button></li>
+                    <li data-target="card-sop"><button>📋 每日營運 SOP</button></li>
+                    <li data-target="card-rules"><button>🤝 團隊交接規則</button></li>
+                    <li data-target="card-safety"><button>🚦 包材風險計算</button></li>
+                    <li data-target="card-review"><button>📊 每週回顧模版</button></li>
+                    <li data-target="card-templates"><button>📁 計畫書複製庫</button></li>
+                    <li data-target="card-class-summary"><button>🎓 7/2 課堂與學員彙整</button></li>
+                </ul>
+            </div>
+            
+            <div class="nav-card" style="padding: 15px;">
+                <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                    由 Antigravity 團隊<br>為工研院學員客製化打造<br>© 2026 雅沁齋
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-area">
+            
+            <!-- CARD 1: Overview -->
+            <div class="card active" id="card-overview">
+                <div class="card-header">
+                    <h2>🏠 雙人營運防漏戰情室定位</h2>
+                </div>
+                
+                <div class="callout">
+                    <div class="callout-icon">🎯</div>
+                    <div class="callout-content">
+                        <p><strong>系統建立目的</strong>：這是一套給兩人小團隊使用的營運交接系統，用來追蹤後台數據、採購訂貨、包材補貨、出貨確認與內部交接任務。每天打開後，先看今日總控台，再看包材風險清單與待交接任務，最後各自進入自己的角色工作台。</p>
+                        <span>— 拒絕做繁瑣的 ERP，只解決核心「防漏與交接」問題</span>
+                    </div>
+                </div>
+
+                <div class="grid-2col">
+                    <div>
+                        <h3 class="sub-section-title">👥 團隊角色分工</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <tr>
+                                    <th>負責角色</th>
+                                    <th>主要負責內容</th>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-role-後台數據">後台數據負責人</span></td>
+                                    <td>查看後台數據、訂單量、商品詢問量、銷售變化、可能缺貨或需求增加的提醒。</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-role-採購訂貨">採購訂貨負責人</span></td>
+                                    <td>確認庫存、包材、廠商交期、下單、追貨、到貨狀態與出貨前準備。</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="sub-section-title">🚨 解決五大常見問題</h3>
+                        <ul class="flow-rules-list" style="color: var(--text-muted); font-size: 0.95rem;">
+                            <li><strong>任務邊界不清楚</strong>：不知道這件事現在應該由誰負責。</li>
+                            <li><strong>交接沒有完成訊號</strong>：已經提醒對方，但對方不一定真的接手。</li>
+                            <li><strong>包材無法及時趕上</strong>：到出貨或客戶下單後才發現包材不足。</li>
+                            <li><strong>任務沒有立即處理</strong>：有些事情知道了，但沒有明確最晚處理日。</li>
+                            <li><strong>後台數據與採購斷層</strong>：後台看到需求增加，但採購沒有同步提前準備。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="sub-section-title">💡 60 秒今日優先事項判斷法</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th style="width: 80px;">順序</th>
+                            <th>查看視圖 View</th>
+                            <th>今日判斷指標</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>今日總控台</strong></td>
+                            <td>確認今天最晚要處理的任務有哪些。</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>包材風險清單</strong></td>
+                            <td>檢查哪些包材或採購可能會影響出貨，預防斷貨。</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>待交接任務</strong></td>
+                            <td>確認哪些事情已發出通知，但對方「還沒有點選確認接手」。</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>個人角色工作台</strong></td>
+                            <td>各自點開自己的看板（後台數據 / 採購訂貨），心無旁騖地處理今日事項。</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARD 2: Interactive Database Simulator -->
+            <div class="card" id="card-database">
+                <div class="card-header">
+                    <h2>🗃️ 營運任務戰情室 (Notion 資料庫模擬器)</h2>
+                </div>
+                
+                <div class="callout success">
+                    <div class="callout-icon">💡</div>
+                    <div class="callout-content">
+                        <p><strong>互動說明</strong>：您可以點選下方的分頁頁籤。此模擬器會以 JS 即時執行篩選與排序規則，完美重現您在 Notion 中所建立的 6 大 View 功能！</p>
+                    </div>
+                </div>
+
+                <div class="simulator-tabs">
+                    <button class="sim-tab active" data-view="all">📋 全部數據 (共 8 筆)</button>
+                    <button class="sim-tab" data-view="today">🎯 View 1: 今日總控台</button>
+                    <button class="sim-tab" data-view="risk">📦 View 2: 包材風險清單</button>
+                    <button class="sim-tab" data-view="handover">🤝 View 3: 待交接任務</button>
+                    <button class="sim-tab" data-view="role-data">🖥️ View 4: 後台數據待處理</button>
+                    <button class="sim-tab" data-view="role-purchase">🚚 View 5: 採購訂貨待處理</button>
+                    <button class="sim-tab" data-view="done">✅ View 6: 已完成紀錄</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="notion-db-table">
+                        <thead>
+                            <tr>
+                                <th>任務標題</th>
+                                <th>產生日期</th>
+                                <th>來源</th>
+                                <th>客戶/對象</th>
+                                <th>商品/包材</th>
+                                <th>任務類型</th>
+                                <th>負責角色</th>
+                                <th>交接狀態</th>
+                                <th>包材狀態</th>
+                                <th>優先</th>
+                                <th>最晚處理日</th>
+                                <th>下一步行動</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Generated dynamically by Javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARD 3: Daily SOP Checklists -->
+            <div class="card" id="card-sop">
+                <div class="card-header">
+                    <h2>📋 每日 10 分鐘營運交接與下班檢查 SOP</h2>
+                </div>
+                
+                <div class="grid-2col">
+                    <div>
+                        <h3 class="sub-section-title">☀️ 早上開店 10 分鐘交接 (請打勾確認)</h3>
+                        <div class="checklist" id="morning-checklist">
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m1">
+                                <span class="checklist-text"><strong>第一步：雙人共同查看「今日總控台」</strong>，確認今天最晚要處理的任務。</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m2">
+                                <span class="checklist-text"><strong>確認任務負責人</strong>：確保高優先任務都有明確的主導者，沒有模糊地帶。</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m3">
+                                <span class="checklist-text"><strong>確認下一步行動</strong>：確認每筆任務的下一步行動是否具體（如「今天確認包材最快交期」）。</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m4">
+                                <span class="checklist-text"><strong>第二步：查看「包材風險清單」</strong>，防禦 3-7 天內會缺貨的包材與紙袋。</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m5">
+                                <span class="checklist-text"><strong>第三步：看待交接任務</strong>，若有「已交接」但對方「未接手」的事，現場口頭對齊。</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="m6">
+                                <span class="checklist-text"><strong>第四步：各自開啟專屬工作台</strong>，點開個人看板開始處理日常。</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="sub-section-title">🌙 下班前 3 分鐘防漏檢查</h3>
+                        <div class="checklist" id="evening-checklist">
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="e1">
+                                <span class="checklist-text">今日所有 🔴 高優先程度 任務是否皆已處理完畢或更新進度？</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="e2">
+                                <span class="checklist-text">是否還有任務停在「已交接」但未被接手？（若有，口頭催促或落實責任人）</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="e3">
+                                <span class="checklist-text">包材風險清單中是否有緊急突發異常？是否已下單？</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="e4">
+                                <span class="checklist-text">每筆未完成的任務，是否都有明確寫下「下一步行動」？</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" data-id="e5">
+                                <span class="checklist-text">每筆未完成的任務，是否都設定了「下次追蹤日」？</span>
+                            </label>
+                        </div>
+                        <button onclick="resetChecklists()" style="margin-top: 15px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-family: var(--font-sans);">重置打勾狀態</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: Handover Rules -->
+            <div class="card" id="card-rules">
+                <div class="card-header">
+                    <h2>🤝 雙人防漏交接規則</h2>
+                </div>
+
+                <div class="callout warning">
+                    <div class="callout-icon">⚠️</div>
+                    <div class="callout-content">
+                        <p><strong>黃金核心法則</strong>：已交接不等於已接手。只有當接收者在 Notion 將交接狀態改為「**已接手**」後，任務的責任主體才算轉移完成！</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-section-title">📌 執行規則明細</h3>
+                <div class="grid-2col">
+                    <div class="nav-card" style="background: rgba(15, 23, 42, 0.4);">
+                        <h4 style="color: #60a5fa; margin-bottom: 8px;">📝 一、必填四個核心欄位</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">如果這四個欄位沒有填寫，此任務不算交接完成，會被系統退回：</p>
+                        <ol class="flow-rules-list" style="font-size: 0.9rem;">
+                            <li><strong>負責角色</strong>（定義由誰主導）</li>
+                            <li><strong>交接狀態</strong>（未交接、已交接、已接手、等待回覆、完成）</li>
+                            <li><strong>最晚處理日</strong>（防止事情會被無限拖延）</li>
+                            <li><strong>下一步行動</strong>（給對方的行動方向）</li>
+                        </ol>
+                    </div>
+
+                    <div class="nav-card" style="background: rgba(15, 23, 42, 0.4);">
+                        <h4 style="color: #60a5fa; margin-bottom: 8px;">🎯 二、高優先程度處理機制</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">若優先度標註為「高」，則當天必須有明確的實體進展或確認。即使無法在當天完成，也必須在下班前更新：</p>
+                        <ul class="flow-rules-list" style="font-size: 0.9rem;">
+                            <li>更新 `下一步行動` 與 `下次追蹤日`</li>
+                            <li>更新 `交接狀態` 與最新的 `交接備註`</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid-2col" style="margin-top: 20px;">
+                    <div class="nav-card" style="background: rgba(15, 23, 42, 0.4);">
+                        <h4 style="color: #34d399; margin-bottom: 8px;">📦 三、包材耗材必填標籤</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">
+                            凡是與禮盒、紙袋、貼紙、緩衝材、包裝袋、出貨箱有關的任何問題，**必須強制填寫「採購／包材狀態」**。這樣才能讓這些任務精準篩選進「包材風險清單」視圖中，避免在發貨時才發現包裝箱不足。
+                        </p>
+                    </div>
+
+                    <div class="nav-card" style="background: rgba(15, 23, 42, 0.4);">
+                        <h4 style="color: #a78bfa; margin-bottom: 8px;">🔄 四、交接流程模擬小工具</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">點擊測試兩人交接邏輯的防漏提示：</p>
+                        <button onclick="simulateHandover('create')" style="background: var(--primary); border: none; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; margin-right: 5px;">A 建立任務 (已交接)</button>
+                        <button onclick="simulateHandover('accept')" style="background: var(--success); border: none; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">B 確認並處理 (已接手)</button>
+                        <div class="handover-log" id="handover-log-box">
+                            [交接日誌] 點擊上方按鈕測試流程...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: Safety Stock Calculator -->
+            <div class="card" id="card-safety">
+                <div class="card-header">
+                    <h2>🚦 包材風險與安全庫存計算</h2>
+                </div>
+                
+                <h3 class="sub-section-title">🚦 包材風險判斷規則 (紅黃綠燈)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>風險燈號</th>
+                            <th>判斷標準</th>
+                            <th>Notion 資料庫填法</th>
+                        </tr>
+                        <tr style="background: rgba(16, 185, 129, 0.05);">
+                            <td>🟢 **綠燈** (安全)</td>
+                            <td>包材充足，完全不影響本週出貨。</td>
+                            <td>`採購／包材狀態` 填 **無** 或 **已到貨**；`優先程度` 設為 **低**。</td>
+                        </tr>
+                        <tr style="background: rgba(245, 158, 11, 0.05);">
+                            <td>🟡 **黃燈** (觀察)</td>
+                            <td>庫存吃緊，預估 3-7 天內可能不夠，需要確認。</td>
+                            <td>`採購／包材狀態` 填 **需確認**；`優先程度` 設為 **中**。</td>
+                        </tr>
+                        <tr style="background: rgba(239, 68, 68, 0.05);">
+                            <td>🔴 **紅燈** (警戒)</td>
+                            <td>3 天內會影響出貨，或已經不足，需立即處理。</td>
+                            <td>`採購／包材狀態` 填 **需採購** 或 **異常**；`優先程度` 設為 **高**。</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="sub-section-title">🧮 備課延伸工具：安全庫存量 (Safety Stock) 計算器</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;">在 Day 3 與 Day 4 的課程中，安全庫存是設定「警戒值」的核心。一人/雙人工作室可以使用以下公式計算安全庫存：</p>
+                
+                <div class="nav-card" style="background: rgba(15, 23, 42, 0.4);">
+                    <div class="calc-grid">
+                        <div class="input-group">
+                            <label for="avg-sales">每日平均銷量 (個/日)</label>
+                            <input type="number" id="avg-sales" value="10" oninput="calculateSafetyStock()">
+                        </div>
+                        <div class="input-group">
+                            <label for="lead-time">廠商交期/補貨物流天數 (日)</label>
+                            <input type="number" id="lead-time" value="5" oninput="calculateSafetyStock()">
+                        </div>
+                        <div class="input-group">
+                            <label for="max-sales">旺季/單日最大銷量 (個/日)</label>
+                            <input type="number" id="max-sales" value="25" oninput="calculateSafetyStock()">
+                        </div>
+                        <div class="input-group">
+                            <label for="max-lead-time">最長物流延誤天數 (日)</label>
+                            <input type="number" id="max-lead-time" value="8" oninput="calculateSafetyStock()">
+                        </div>
+                    </div>
+                    
+                    <div class="calc-grid" style="margin-top: 20px;">
+                        <div class="calc-result" style="background: rgba(59, 130, 246, 0.05); border-color: rgba(59, 130, 246, 0.2);">
+                            <span class="calc-result-title" style="color: #60a5fa;">前置期基本需求量</span>
+                            <span class="calc-result-val" id="lead-time-demand">50 個</span>
+                        </div>
+                        <div class="calc-result">
+                            <span class="calc-result-title">建議安全庫存量 (紅色警戒值)</span>
+                            <span class="calc-result-val" id="safety-stock-val">150 個</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 15px;">
+                        公式：安全庫存量 = (旺季最大單日銷量 × 最長物流天數) - (每日平均銷量 × 正常物流天數)
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 6: Weekly Review Template -->
+            <div class="card" id="card-review">
+                <div class="card-header">
+                    <h2>📊 每週營運回顧與 SOP 化模板</h2>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-icon">📝</div>
+                    <div class="callout-content">
+                        <p><strong>回顧目的</strong>：每週五或假日固定花 15 分鐘，篩選出交接狀態為「完成」的歷史紀錄，找出重複發生的問題。因為「重複發生的問題，不應該每次都當成新任務解決」，而應該建立成 SOP。</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-section-title">❓ 每週覆盤需要回答的 7 個問題</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>回顧主題</th>
+                            <th>具體自我提問</th>
+                        </tr>
+                        <tr>
+                            <td><strong>1. 常發任務類別</strong></td>
+                            <td>本週最常出現哪一類任務？（客戶問題？包材補貨？還是廠商異常？）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. 包材採購點檢</strong></td>
+                            <td>本週有哪些包材或採購問題重複發生？是否需要調高該包材的安全庫存水位？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. 交接流暢度</strong></td>
+                            <td>有哪些任務常常卡在「已交接」但未被對方「已接手」？溝通斷層發生在哪裡？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. 預警提前期</strong></td>
+                            <td>有哪些原本手忙腳亂的事，其實只要提早幾天在 Notion 登記，就不會變成急件？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. SOP 化機會點</strong></td>
+                            <td>本週已經完成的任務中，有哪些可以寫成一句話的 SOP，供未來參考？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. 供應鏈對齊</strong></td>
+                            <td>哪些商品或包材需要設定明確的安全庫存值？</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. 客戶回覆模板</strong></td>
+                            <td>哪些重複性的客戶問題，可以整理成固定的一鍵複製回覆模板？</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="sub-section-title">📊 本週營運摘要範例</h3>
+                <div class="copy-block" id="copy-summary-text">本週營運任務主要集中在企業禮盒包材、沉香線香詢問增加、紙袋與緩衝材確認。整體來看，本週有多筆任務與包材風險有關，代表目前最大的營運風險不是客戶需求不足，而是後端供應與包材準備可能跟不上前端需求。
+
+本週最需要注意的是「已交接但未接手」的任務。只要任務停在已交接，就代表對方尚未正式確認接手，這是最容易漏掉的地方。下週開始，所有交接任務都必須等對方改成「已接手」才算交接完成。
+
+包材方面，本週中秋禮盒、品牌紙袋、緩衝材都出現需確認或異常狀態。建議下週優先建立包材安全量，例如禮盒包材、紙袋、貼紙、緩衝材至少要設定最低庫存提醒，避免等到出貨前才發現不足。
+
+下週優先事項有三個：第一，確認所有高優先包材任務是否已完成；第二，檢查待交接任務是否都已接手；第三，從已完成紀錄中找出重複發生的包材與採購問題，整理成固定 SOP 或採購檢查清單。</div>
+                <button class="btn-copy" onclick="copyText('copy-summary-text')">複製摘要範文</button>
+            </div>
+
+            <!-- CARD 7: Plan Copies -->
+            <div class="card" id="card-templates">
+                <div class="card-header">
+                    <h2>📁 Notion 系統計畫書與 LINE 廠商模板</h2>
+                </div>
+                
+                <h3 class="sub-section-title">1. 可複製的系統計畫書範本 (Markdown)</h3>
+                <div class="copy-block" id="copy-plan-md">### 一、系統目的
+我要建立一套「雙人營運防漏戰情室」，協助後台數據負責人與採購訂貨負責人追蹤商品、庫存、包材、出貨與雙人交接。我最想保護的關鍵時刻是「企業禮盒詢問增加時，包材耗材卻不足或出貨延誤」。
+
+### 二、使用角色
+* 後台數據負責人：查看銷售、訂單、商品詢問量變化，防禦缺貨風險。
+* 採購訂貨負責人：確認包材庫存、追廠商交期、採購到貨、安排出貨。
+
+### 三、資料庫設計
+* 主資料庫：營運任務戰情室 (Table 資料庫)
+* 欄位：任務標題 (Title)、產生日期 (Date)、任務來源 (Select)、客戶／對象名稱 (Text)、商品／包材名稱 (Text)、任務類型 (Select)、問題／任務內容 (Text)、負責角色 (Select)、交接狀態 (Select)、採購／包材狀態 (Select)、優先程度 (Select)、最晚處理日 (Date)、下次追蹤日 (Date)、下一步行動 (Text)、交接備註 (Text)
+
+### 四、流程規則
+* 每日開店前，雙人進行 10 分鐘交接，對齊今日最晚要處理 the 任務與包材風險。
+* 下班前 3 分鐘，更新任務的下一步行動與交接狀態。
+
+### 五、驗收標準
+* 主資料庫 15 個欄位建立完畢，Select 選項設定妥當。
+* 建立 6 個角色 Views 並完成篩選與排序。
+* 輸入 8 筆真實模擬資料，確認各視圖能正常運作且能在 60 秒內判斷今日重點。
+
+### 六、不要做的事
+* 請 AI 先不要做 Relation、Rollup 和複雜 Formula 關聯，以單一表格能手動執行為主。</div>
+                <button class="btn-copy" style="position: absolute; top: 75px; right: 30px;" onclick="copyText('copy-plan-md')">複製計畫書</button>
+
+                <h3 class="sub-section-title">2. 常用廠商緊急採購 LINE 溝通範本</h3>
+                <div class="copy-block" id="copy-line-txt">您好，我們是雅沁齋。
+
+因為目前後台評估訂單量增加，需要跟您追加以下包材：
+* 商品項目：【填入商品/包材名稱，如：品牌提袋】
+* 追加數量：【填入數量，如：500 個】
+
+請問目前這批包材有現貨嗎？最快出貨和到貨日期大約是什麼時候？
+再麻煩您協助確認並提供報價與匯款單，我們確認後會立刻安排付款，謝謝您！</div>
+                <button class="btn-copy" style="position: absolute; top: 435px; right: 30px;" onclick="copyText('copy-line-txt')">複製 LINE 範本</button>
+            </div>
+
+            <!-- CARD 8: Class Summary -->
+            <div class="card" id="card-class-summary">
+                <div class="card-header">
+                    <h2>🎓 7/2 工研院第三週課堂與學員路線圖彙整</h2>
+                </div>
+
+                <div class="callout purple">
+                    <div class="callout-icon">💡</div>
+                    <div class="callout-content">
+                        <p><strong>人機協同核心感想 (學員 Sunny上櫻分享)</strong>：</p>
+                        <p>「不是用了 AI 就可以將人員撤離。建置與計劃，人機一起合作。成熟穩定之後，將人員送往更需要精緻作業的區域，畢竟人與人相處是有溫度的、有反饋的。接下來人的工作是：監控 AI 運作、持續微調改善、規劃下一個計畫。」</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-section-title">📂 課堂講義與共用資源</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>資源名稱</th>
+                            <th>連結與說明</th>
+                        </tr>
+                        <tr>
+                            <td><strong>📘 課程講義 Notion 頁面</strong></td>
+                            <td><a href="https://large-collar-14e.notion.site/Day-3-Notion-3769ee17a5de4384b4b7d41012e50fc3" target="_blank" style="color: #60a5fa; text-decoration: underline;">點此打開 Notion 課程主講義</a> (包含 Day 3 操作地圖與核心說明)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>📂 課程簡報雲端資料夾</strong></td>
+                            <td><a href="https://drive.google.com/drive/folders/1wYFWoyY15MFCddv-JxrbClf0QF3Y69qv" target="_blank" style="color: #60a5fa; text-decoration: underline;">點此開啟 Google Drive 雲端碟</a> (包含本日分享之簡報、PPTX 及教學 PDF)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="sub-section-title">🔍 12 位學員捷運路線圖 (可輸入關鍵字搜尋過濾)</h3>
+                
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="student-search" oninput="filterStudents()" placeholder="輸入姓名、角色、公司或痛點關鍵字進行篩選...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="student-table">
+                        <thead>
+                            <tr>
+                                <th>學員</th>
+                                <th>公司／單位</th>
+                                <th>行業屬性</th>
+                                <th>主要使用者</th>
+                                <th>MVP名稱與類型</th>
+                                <th>要解決的痛點</th>
+                                <th>今日資料站點 / 通車路線</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:600;">Alan</td>
+                                <td>IT 部門 (顧問)</td>
+                                <td>製造/研發/專案管理</td>
+                                <td>公司同事</td>
+                                <td>SOP 知識庫<br><span class="badge" style="background:rgba(59, 130, 246, 0.1); color:#60a5fa;">知識庫管理</span></td>
+                                <td>同事常忘記操作流程及相關知識文件放在哪裡，一直被重複詢問。</td>
+                                <td>系統操作流程、FAQ及知識文件位置。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">劉元雙</td>
+                                <td>裏山設計顧問</td>
+                                <td>零售/門市/電商<br>(蔬食咖啡餐廳)</td>
+                                <td>我自己、店長</td>
+                                <td>商品/訂單戰情室<br><span class="badge" style="background:rgba(16, 185, 129, 0.1); color:#34d399;">老闆工作線</span></td>
+                                <td>進貨資料會有時間差，希望產出財務日記簿分錄。</td>
+                                <td>營業收入項目與統計資料（營運總覽、今日處理、異常確認）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">廖先生</td>
+                                <td>財務主管</td>
+                                <td>零售/門市/電商</td>
+                                <td>我自己</td>
+                                <td>商品/訂單戰情室<br><span class="badge" style="background:rgba(139, 92, 246, 0.1); color:#a78bfa;">庫存與財務</span></td>
+                                <td>進出貨、庫存與流水帳資料分散在不同的 Excel 表裡。</td>
+                                <td>進出貨情況與各項產品庫存數量。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">鍾采霏 (阿霏)</td>
+                                <td>木火土有限公司<br>(老闆/一人公司)</td>
+                                <td>零售/專案管理/一人公司</td>
+                                <td>我自己</td>
+                                <td>任務戰情室<br><span class="badge" style="background:rgba(236, 72, 153, 0.1); color:#f472b6;">供應商跟進戰情室</span></td>
+                                <td>供應商聯繫進度散落在微信、LINE、Email，新產品開發時程延誤。</td>
+                                <td>供應商名稱與進度狀態（本週進度、卡住需跟進）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">Sam (洪啟榮)</td>
+                                <td>圓威設計<br>(負責人/一人公司)</td>
+                                <td>顧問/接案/專業服務</td>
+                                <td>自己</td>
+                                <td>商品/訂單戰情室<br><span class="badge" style="background:rgba(59, 130, 246, 0.1); color:#60a5fa;">客戶訂單與帳務</span></td>
+                                <td>常忘了這個月做了哪些訂單，月底結帳時頭痛。</td>
+                                <td>訂單管理與收支帳務（訂單總覽、進度表、預定完成時間）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">TT (陳俞蓁)</td>
+                                <td>規劃部門 (顧問)</td>
+                                <td>顧問/接案/專業服務</td>
+                                <td>我自己</td>
+                                <td>客戶戰情室<br><span class="badge" style="background:rgba(16, 185, 129, 0.1); color:#34d399;">任務追蹤線</span></td>
+                                <td>開會討論後廠商沒有提供簡報、無會議紀錄且討論完後無人跟催。</td>
+                                <td>客戶名稱、需求、最後互動日、下一步行動（今日跟進、卡住確認）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">Joyce (芳竹)</td>
+                                <td>醫療公司 (主管)</td>
+                                <td>客服/客戶成功</td>
+                                <td>我自己、部門主管</td>
+                                <td>客戶戰情室<br><span class="badge" style="background:rgba(139, 92, 246, 0.1); color:#a78bfa;">進度追蹤與專案</span></td>
+                                <td>專案進度散落在各處，一直面臨被詢問與追蹤的狀態。</td>
+                                <td>專案日期、期限、進度狀態（總覽、跟進、卡住狀態）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">喬治 (George憲)</td>
+                                <td>台灣家電 (採購)</td>
+                                <td>製造/研發/專案管理</td>
+                                <td>我</td>
+                                <td>商品/訂單戰情室<br><span class="badge" style="background:rgba(236, 72, 153, 0.1); color:#f472b6;">零件庫存管理</span></td>
+                                <td>零組件庫存管理不夠準確，無法精準掌控耗用量。</td>
+                                <td>耗用零件管理（總庫存、耗用量、採購建議）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">萍萍 (Li-ping)</td>
+                                <td>長照部門 (業務)</td>
+                                <td>客服/客戶成功</td>
+                                <td>自己</td>
+                                <td>客戶戰情室<br><span class="badge" style="background:rgba(59, 130, 246, 0.1); color:#60a5fa;">客戶戰情室</span></td>
+                                <td>客戶使用系統遇到的問題及業務進度分散，不易整理。</td>
+                                <td>聯繫時間、客戶名稱、問題內容、追蹤狀況（總覽、今日追蹤）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">劉建成 (Vic)</td>
+                                <td>大世科/永續事業 (主管)</td>
+                                <td>專業服務/專案管理</td>
+                                <td>我自己</td>
+                                <td>客戶戰情室<br><span class="badge" style="background:rgba(16, 185, 129, 0.1); color:#34d399;">專案進度管理</span></td>
+                                <td>專案時間容易逾時，需要整合開會通知與簡報內容生成。</td>
+                                <td>開會通知與簡報內容生成（進度表）。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">楊素芝 (Lori)</td>
+                                <td>專案顧問 (教育訓練)</td>
+                                <td>顧問/接案/行銷業務</td>
+                                <td>我和同仁</td>
+                                <td>內容生產戰情室<br><span class="badge" style="background:rgba(139, 92, 246, 0.1); color:#a78bfa;">客戶需求盤點MVP</span></td>
+                                <td>客戶情境分析資料大且嚴重碎片化，希望能將顧問判斷轉化為流程。</td>
+                                <td>產業資料、痛點分類、解決方案與成交節點。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">巫雅榆 (Emily)</td>
+                                <td>雅沁齋 (業務)</td>
+                                <td>客服/客戶成功<br>(一人公司經營)</td>
+                                <td>店長</td>
+                                <td>客戶戰情室<br><span class="badge" style="background:rgba(236, 72, 153, 0.1); color:#f472b6;">商品庫存調度線</span></td>
+                                <td>商品與製香資料較為分散，無法快速確認（借鏡萍萍架構延伸）。</td>
+                                <td>聯繫時間、客戶名稱、問題內容、追蹤狀況（今日追蹤）。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="sub-section-title">📋 課堂核心 Prompt 語句備份夾</h3>
+                
+                <div style="font-size: 0.9rem; color:var(--text-muted); margin-bottom: 10px;">
+                    <strong>Prompt 1：AI 應用路線圖自動健檢與 Notion 資料庫結構生成（13:12 分享）</strong>
+                </div>
+                <div class="copy-block" id="prompt-val-1">你是一位熟悉 Notion 與零售門市營運的 AI 應用規劃助手。
+
+我會貼上一份「Day 3 AI 應用捷運路線圖」健檢報告，內容包含我的身份、工作現場、想打通的流程、今天要建的資料站點與角色控制台。
+
+請根據這份報告，幫我設計一套「今天下課前做得完」的 Notion MVP 戰情室，並用表格輸出以下四個結果：
+
+1. 資料庫清單：說明我今天需要幾個資料庫、各自負責回答什麼問題。今天請控制在最小範圍，能用一個資料庫完成就不要拆多個。
+2. 欄位設計表：列出每個欄位的「欄位名稱、欄位類型（標題／文字／單選／日期等）、用途、範例值」。欄位請對齊我報告裡「今天一定要建好的資料站點」。
+3. 範例資料：至少 5 筆符合我行業情境的範例，讓我可以直接照抄練習。
+4. View 設計建議：對齊我報告裡「今天一定要開通的角色控制台」，每個 View 說明它篩選什麼、排序什麼、給誰看。
+
+最後，請幫我寫一段「每週營運摘要」的範例，示範這套系統跑一週後，我可以怎麼快速回顧本週狀況。
+
+限制：不要用 Relation、Rollup、Formula 等進階功能；欄位總數盡量貼近我報告指定的數量；語氣務實、不要誇大。
+
+驗收標準：我照著你的輸出建完後，要能在 60 秒內說出這套系統怎麼幫我判斷今天的優先事項。</div>
+                <button class="btn-copy" onclick="copyText('prompt-val-1')">複製 Prompt 1</button>
+
+                <div style="font-size: 0.9rem; color:var(--text-muted); margin-top: 20px; margin-bottom: 10px;">
+                    <strong>Prompt 2：虛擬產品經理五輪隱藏需求挖掘（14:34 分享）</strong>
+                </div>
+                <div class="copy-block" id="prompt-val-2">請擔任我系統的產品經理。
+
+在接下來的五輪對話當中，每一輪只問我一個問題，等我回答之後，再問下一個問題。請幫我找出那些我沒想到、沒意識到，或是還沒交接出來的隱藏需求，以確保我們系統的實用性，達到今天就能馬上上手的程度。</div>
+                <button class="btn-copy" onclick="copyText('prompt-val-2')">複製 Prompt 2</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Database Simulator Data
+    const databaseData = [
+        {
+            title: "中秋禮盒包材可能不足",
+            date: "2026/07/02",
+            source: "後台數據",
+            client: "內部營運",
+            item: "中秋禮盒包材",
+            type: "包材補貨",
+            content: "後台顯示企業禮盒詢問增加，目前包材可能不足 50 盒需求。",
+            role: "採購訂貨",
+            status: "已交接",
+            pstatus: "需確認",
+            priority: "高",
+            deadline: "2026/07/02",
+            follow: "2026/07/02",
+            next: "採購今天確認現有包材數量與廠商最快交期。",
+            notes: "後台已看到需求增加，請先確認 50 盒包材是否足夠。"
+        },
+        {
+            title: "沉香線香詢問量增加",
+            date: "2026/07/02",
+            source: "後台數據",
+            client: "內部營運",
+            item: "沉香線香",
+            type: "後台數據",
+            content: "近三天沉香線香詢問量增加，需要確認是否可能帶動補貨需求。",
+            role: "後台數據",
+            status: "未交接",
+            pstatus: "需確認",
+            priority: "中",
+            deadline: "2026/07/03",
+            follow: "2026/07/03",
+            next: "後台數據負責人先確認近七天詢問量與訂單量。",
+            notes: "若數據持續增加，再交接給採購確認庫存。"
+        },
+        {
+            title: "企業客戶 30 盒禮盒報價後待確認",
+            date: "2026/07/02",
+            source: "客戶",
+            client: "王小姐",
+            item: "企業禮盒",
+            type: "客戶問題",
+            content: "客戶詢問 30 盒企業禮盒客製包裝，已初步提供方向，需確認是否報價。",
+            role: "共同",
+            status: "已接手",
+            pstatus: "需確認",
+            priority: "高",
+            deadline: "2026/07/02",
+            follow: "2026/07/02",
+            next: "先確認包材數量，再回覆客戶正式報價。",
+            notes: "採購先確認包材，後台協助確認近期禮盒詢問趨勢。"
+        },
+        {
+            title: "紙袋庫存需確認",
+            date: "2026/07/02",
+            source: "包材",
+            client: "內部營運",
+            item: "品牌紙袋",
+            type: "包材補貨",
+            content: "紙袋剩餘數量不明，可能影響本週出貨與門市取貨。",
+            role: "採購訂貨",
+            status: "已交接",
+            pstatus: "需確認",
+            priority: "高",
+            deadline: "2026/07/02",
+            follow: "2026/07/02",
+            next: "今天盤點紙袋數量，若不足立即詢問廠商交期。",
+            notes: "請採購確認是否足夠支援本週出貨。"
+        },
+        {
+            title: "貼紙廠商交期待回覆",
+            date: "2026/07/01",
+            source: "採購",
+            client: "貼紙廠商 A",
+            item: "品牌貼紙",
+            type: "廠商追蹤",
+            content: "已詢問貼紙補貨價格與交期，目前等待廠商回覆。",
+            role: "採購訂貨",
+            status: "等待回覆",
+            pstatus: "已下單",
+            priority: "中",
+            deadline: "2026/07/03",
+            follow: "2026/07/03",
+            next: "7/3 前若廠商未回覆，主動追問一次。",
+            notes: "若交期超過一週，需找替代廠商。"
+        },
+        {
+            title: "客戶回購線香但忘記品名",
+            date: "2026/07/02",
+            source: "客戶",
+            client: "張太太",
+            item: "線香",
+            type: "客戶問題",
+            content: "老客戶想回購上次購買的線香，但忘記品名，只記得味道偏溫暖沉穩。",
+            role: "後台數據",
+            status: "已接手",
+            pstatus: "無",
+            priority: "中",
+            deadline: "2026/07/02",
+            follow: "2026/07/02",
+            next: "後台查詢上次購買紀錄，再推薦相近香氣產品。",
+            notes: "查到品名後可補充到客戶紀錄。"
+        },
+        {
+            title: "出貨前發現緩衝材偏少",
+            date: "2026/07/02",
+            source: "出貨",
+            client: "內部營運",
+            item: "緩衝材",
+            type: "出貨確認",
+            content: "今天準備出貨時發現緩衝材偏少，需確認是否足夠支援明後天訂單。",
+            role: "採購訂貨",
+            status: "已交接",
+            pstatus: "異常",
+            priority: "高",
+            deadline: "2026/07/02",
+            follow: "2026/07/02",
+            next: "先確認現有緩衝材數量，必要時今天補買臨時替代品。",
+            notes: "這類問題不能等到出貨當天才發現，之後需建立安全量。"
+        },
+        {
+            title: "本週已完成禮盒出貨",
+            date: "2026/07/01",
+            source: "出貨",
+            client: "蔡小姐",
+            item: "10 盒禮盒",
+            type: "出貨確認",
+            content: "客戶確認 10 盒禮盒，已完成包裝與出貨。",
+            role: "共同",
+            status: "完成",
+            pstatus: "已到貨",
+            priority: "低",
+            deadline: "2026/07/01",
+            follow: "2026/07/05",
+            next: "週末回顧本次出貨是否有包材不足或流程卡點。",
+            notes: "可列入每週回顧，檢查是否需要 SOP 化。"
+        }
+    ];
+
+    // Page Tab Navigation
+    document.querySelectorAll('.nav-links li').forEach(item => {
+        item.addEventListener('click', () => {
+            document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active'));
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            
+            item.classList.add('active');
+            const targetId = item.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+
+    // Database Simulator Filter & Render Logic
+    function renderTable(view) {
+        const tbody = document.querySelector('#notion-db-table tbody');
+        tbody.innerHTML = '';
+        
+        let filteredData = [];
+        
+        if (view === 'all') {
+            filteredData = [...databaseData];
+        } else if (view === 'today') {
+            filteredData = databaseData.filter(item => 
+                (item.deadline === '2026/07/02' || item.follow === '2026/07/02') && item.status !== '完成'
+            );
+            sortData(filteredData);
+        } else if (view === 'risk') {
+            filteredData = databaseData.filter(item => 
+                (item.pstatus === '需確認' || item.pstatus === '需採購' || item.pstatus === '異常') && item.status !== '完成'
+            );
+            sortData(filteredData);
+        } else if (view === 'handover') {
+            filteredData = databaseData.filter(item => 
+                item.status === '未交接' || item.status === '已交接'
+            );
+            sortData(filteredData);
+        } else if (view === 'role-data') {
+            filteredData = databaseData.filter(item => 
+                (item.role === '後台數據' || item.role === '共同') && item.status !== '完成'
+            );
+            sortData(filteredData);
+        } else if (view === 'role-purchase') {
+            filteredData = databaseData.filter(item => 
+                (item.role === '採購訂貨' || item.role === '共同') && item.status !== '完成'
+            );
+            sortData(filteredData);
+        } else if (view === 'done') {
+            filteredData = databaseData.filter(item => item.status === '完成');
+            filteredData.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
+        if (filteredData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--text-muted); padding: 30px;">符合目前篩選條件的任務為空</td></tr>`;
+            return;
+        }
+
+        filteredData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="font-weight: 600;">${row.title}</td>
+                <td style="color: var(--text-muted); white-space: nowrap;">${row.date}</td>
+                <td><span class="badge badge-source-${row.source}">${row.source}</span></td>
+                <td>${row.client}</td>
+                <td style="color: #93c5fd;">${row.item}</td>
+                <td style="white-space: nowrap;">${row.type}</td>
+                <td><span class="badge badge-role-${row.role}">${row.role}</span></td>
+                <td><span class="badge badge-status-${row.status}">${row.status}</span></td>
+                <td><span class="badge badge-pstatus-${row.pstatus}">${row.pstatus}</span></td>
+                <td><span class="badge badge-priority-${row.priority}">${row.priority}</span></td>
+                <td style="color: #f87171; white-space: nowrap; font-weight: 500;">${row.deadline}</td>
+                <td style="font-size: 0.85rem; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${row.next}">${row.next}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function sortData(data) {
+        const priorityOrder = { '高': 3, '中': 2, '低': 1 };
+        data.sort((a, b) => {
+            if (priorityOrder[b.priority] !== priorityOrder[a.priority]) {
+                return priorityOrder[b.priority] - priorityOrder[a.priority];
+            }
+            return new Date(a.deadline) - new Date(b.deadline);
+        });
+    }
+
+    document.querySelectorAll('.sim-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.sim-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            renderTable(tab.getAttribute('data-view'));
+        });
+    });
+
+    renderTable('all');
+
+    function initChecklists() {
+        const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+        checkboxes.forEach(box => {
+            const boxId = box.getAttribute('data-id');
+            const state = localStorage.getItem('checklist_' + boxId);
+            if (state === 'checked') {
+                box.checked = true;
+                box.closest('.checklist-item').classList.add('checked');
+            }
+
+            box.addEventListener('change', () => {
+                const item = box.closest('.checklist-item');
+                if (box.checked) {
+                    item.classList.add('checked');
+                    localStorage.setItem('checklist_' + boxId, 'checked');
+                } else {
+                    item.classList.remove('checked');
+                    localStorage.removeItem('checklist_' + boxId);
+                }
+            });
+        });
+    }
+
+    function resetChecklists() {
+        const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+        checkboxes.forEach(box => {
+            box.checked = false;
+            box.closest('.checklist-item').classList.remove('checked');
+            localStorage.removeItem('checklist_' + box.getAttribute('data-id'));
+        });
+    }
+
+    initChecklists();
+
+    const logBox = document.getElementById('handover-log-box');
+    function simulateHandover(action) {
+        const nowStr = new Date().toLocaleTimeString();
+        if (action === 'create') {
+            logBox.innerHTML += `<br>[${nowStr}] 後台負責人 建立了任務。狀態標記為「已交接」。<br>💡 系統提示：此時採購人員雖然收到通知，但「尚未正式接手」，責任仍在後台端。`;
+        } else if (action === 'accept') {
+            logBox.innerHTML += `<br>[${nowStr}] 採購負責人 開啟 Notion 並將交接狀態改為「已接手」。<br>🟢 系統提示：交接確認閉環，此時責任正式移轉至採購訂貨負責人。`;
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function copyText(elementId) {
+        const element = document.getElementById(elementId);
+        const text = element.innerText || element.textContent;
+        
+        navigator.clipboard.writeText(text).then(() => {
+            alert('內容已成功複製至您的剪貼簿！');
+        }).catch(err => {
+            console.error('複製失敗: ', err);
+        });
+    }
+
+    function calculateSafetyStock() {
+        const avgSales = parseFloat(document.getElementById('avg-sales').value) || 0;
+        const leadTime = parseFloat(document.getElementById('lead-time').value) || 0;
+        const maxSales = parseFloat(document.getElementById('max-sales').value) || 0;
+        const maxLeadTime = parseFloat(document.getElementById('max-lead-time').value) || 0;
+
+        const leadDemandVal = avgSales * leadTime;
+        document.getElementById('lead-time-demand').innerText = Math.round(leadDemandVal) + ' 個';
+
+        const safetyStockVal = (maxSales * maxLeadTime) - (avgSales * leadTime);
+        const finalVal = Math.max(0, Math.round(safetyStockVal));
+        
+        document.getElementById('safety-stock-val').innerText = finalVal + ' 個';
+    }
+
+    calculateSafetyStock();
+
+    // Student list search filter
+    function filterStudents() {
+        const query = document.getElementById('student-search').value.toLowerCase();
+        const rows = document.querySelectorAll('#student-table tbody tr');
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(query)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
